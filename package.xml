@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+
+<package format="3">
+  <name>roselito_ugv_jetson</name>
+  <version>0.1.0</version>
+  <description>Utilities for running the ROSelito robot stack on the UGV Rover with a Jetson Orin Nano embedded computer.</description>
+  <maintainer email="xperroni@gmail.com">Helio Perroni Filho</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+
+  <exec_depend>ldlidar</exec_depend>
+  <exec_depend>ugv_base_node</exec_depend>
+  <exec_depend>ugv_bringup</exec_depend>
+
+  <exec_depend>ros_commons</exec_depend>
+  <exec_depend>roselito_description</exec_depend>
+  <exec_depend>roselito_navigation</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

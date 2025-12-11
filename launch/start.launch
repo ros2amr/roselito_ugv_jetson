@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+  <node name="ugv_base_sensors" pkg="ugv_bringup" exec="ugv_bringup"/>
+  <node name="complementary_filter_gain_node" pkg="imu_complementary_filter" exec="complementary_filter_node">
+    <param name="do_bias_estimation" value="true"/>
+    <param name="do_adaptive_gain" value="true"/>
+    <param name="use_mag" value="false"/>
+    <param name="gain_acc" value="0.01"/>
+  </node>
+
+  <node name="ugv_base_driver" pkg="ugv_bringup" exec="ugv_driver"/>
+  <node name="ugv_base_odom" pkg="ugv_base_node" exec="base_node_ekf">
+    <param name="pub_odom_tf" value="true"/>
+  </node>
+
+  <node name="lidar" pkg="ldlidar" exec="ldlidar_node">
+    <param name="product_name" value="LDLiDAR_LD19"/>
+    <param name="topic_name" value="scan"/>
+    <param name="frame_id" value="laser"/>
+    <param name="port_name" value="/dev/ttyACM0"/>
+    <param name="port_baudrate" value="230400"/>
+    <param name="laser_scan_dir" value="true"/>
+    <param name="enable_angle_crop_func" value="true"/>
+    <param name="angle_crop_min" value="225.0"/>
+    <param name="angle_crop_max" value="315.0"/>
+  </node>
+
+  <arg name="model" default="$(find-pkg-share roselito_description)/urdf/roselito.xacro"/>
+  <node name="robot_state_publisher" pkg="robot_state_publisher" exec="robot_state_publisher">
+    <param name="robot_description" value="$(command 'xacro $(var model)')" type="str"/>
+  </node>
+
+  <node name="joint_state_publisher" pkg="joint_state_publisher" exec="joint_state_publisher"/>
+
+  <arg name="map" default=""/>
+  <include file="$(find-pkg-share roselito_navigation)/launch/mapping.launch" if="$(eval '\'$(var map)\' == \'\'')"/>
+  <include file="$(find-pkg-share roselito_navigation)/launch/navigation.launch" if="$(eval '\'$(var map)\' != \'\'')">
+    <arg name="map" value="$(var map)"/>
+  </include>
+
+  <arg name="joystick" default="false"/>
+  <include file="$(find-pkg-share ugv_tools)/launch/teleop_twist_joy.launch.py" if="$(var joystick)"/>
+</launch>
